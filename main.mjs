@@ -14,7 +14,8 @@
 // however much non-ASCII text the log holds.
 //
 // Keys and cards use the brief's own regular expressions (the key's
-// group made non-capturing, which changes nothing it matches). The
+// group made non-capturing and the card's repetition written out,
+// neither of which changes what they match). The
 // email pattern is the expensive one as a regex: it retries its local
 // part at almost every character of the log. So emails are scanned
 // around each '@' instead, which finds exactly the regex's matches:
@@ -84,7 +85,7 @@ function redactEmails(s) {
 
 const out = redactEmails(
   input.replace(/(?:sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g, '[KEY]'),
-).replace(/\b(?:\d{4}[- ]?){3}\d{4}\b/g, '[CARD]');
+).replace(/\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/g, '[CARD]');
 
 if (outPath) writeFileSync(outPath, out, 'latin1');
 else process.stdout.write(out, 'latin1');
